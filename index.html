@@ -434,7 +434,7 @@ select.setting-input { appearance: none; -webkit-appearance: none; }
 </div>
 <div style="min-width:0">
 <div class="title">NeuralForge</div>
-<div class="model-tag" id="modelTag">Z.ai</div>
+<div class="model-tag" id="modelTag">Z.ai · Deep Thinking</div>
 </div>
 </div>
 <div class="header-btns">
@@ -490,7 +490,14 @@ select.setting-input { appearance: none; -webkit-appearance: none; }
 <div class="setting-label">AI Engine</div>
 <div class="key-status active" style="margin-top:0">
 <i class="fa-solid fa-bolt"></i>
-<span>Connected to Chatbox Worker (Z.ai Deep Thinking, Web Search, Native Vision &amp; HD Image Gen — no API keys required)</span>
+<span>Connected to Chatbox Worker (Z.ai + Cloudflare fallback, Vision &amp; HD Image Gen)</span>
+</div>
+<div style="margin-top:14px">
+<div class="setting-label">Primary Provider</div>
+<select class="setting-input" id="providerSelect">
+<option value="zai">Z.ai (Recommended — Deep Thinking + Vision)</option>
+<option value="cloudflare">Cloudflare Workers AI (GLM-5.3)</option>
+</select>
 </div>
 <label style="display:flex;align-items:center;gap:8px;margin-top:14px;font-size:14px;font-weight:600;color:var(--text);cursor:pointer">
 <span class="toggle-switch"><input type="checkbox" id="smartMode" checked><span class="slider"></span></span>
@@ -553,7 +560,7 @@ Z.ai Deep Thinking (Collapsible Thinking Box)
 <script>
 (function () {
 'use strict';
-var WORKER_URL = 'https://chatbox.261138-7fc.workers.dev';
+var WORKER_URL = '[https://chatbox.261138-7fc.workers.dev](https://chatbox.261138-7fc.workers.dev)';
 
 function safe(fn, def) { try { return fn(); } catch (e) { return def; } }
 function lsGet(k, def) { return safe(function () { var v = localStorage.getItem(k); return v === null ? def : v; }, def); }
@@ -562,7 +569,18 @@ function $(id) { return document.getElementById(id); }
 function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
 function uid() { return 'm_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7); }
 
-var NEURAL_SVG = '<svg class="neural-svg" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">' +
+function extractErrorMessage(raw, status) {
+var parsed = safe(function () { return JSON.parse(raw); }, null);
+if (parsed) {
+if (parsed.error && typeof parsed.error.message === 'string') return parsed.error.message;
+if (typeof parsed.error === 'string') return parsed.error;
+if (typeof parsed.message === 'string') return parsed.message;
+}
+var clean = String(raw || '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+return clean ? 'Worker error ' + status + ': ' + clean.slice(0, 220) : 'Worker error ' + status;
+}
+
+var NEURAL_SVG = '<svg class="neural-svg" viewBox="0 0 100 100" xmlns="[http://www.w3.org/2000/svg](http://www.w3.org/2000/svg)">' +
 '<g><path class="curve-base curve-top-left" d="M 52 12 C 53 23, 30 31, 30 48 C 30 62, 43 68, 56 64"/><path class="curve-shimmer shimmer-top-left" d="M 52 12 C 53 23, 30 31, 30 48 C 30 62, 43 68, 56 64"/></g>' +
 '<g><path class="curve-base curve-bottom-right" d="M 44 36 C 57 32, 70 38, 70 52 C 70 69, 47 77, 48 88"/><path class="curve-shimmer shimmer-bottom-right" d="M 44 36 C 57 32, 70 38, 70 52 C 70 69, 47 77, 48 88"/></g>' +
 '</svg>';
@@ -573,13 +591,13 @@ return text.match(urlRegex) || [];
 }
 
 function needsLiveTime(text) {
-return /\b(time|date|today|tonight|tomorrow|yesterday|now|current|clock|day of week|what day|what year|what month|this week|this month|this year|schedule|deadline|live|right now|hkt|utc|gmt|est|pst)\b/i.test(text || '');
+return /\b(time|date|today|tonight|tomorrow|yesterday|now|current|clock|day of week|what day|what year|what month|this week|this month|this year|schedule|deadline|live|right now|hkt|utc|gmt|est|pst)\b|幾點|時間|日期|幾號|今日|今天|現在/i.test(text || '');
 }
 
 function getLiveTimeStamp() {
 try {
 var now = new Date();
-var tz = Intl.DateTimeFormat().resolvedOptions().timeZone || 'Local';
+var tz = Intl.DateTimeFormat().resolvedOptions().timeZone || 'Asia/Hong_Kong';
 var formatted = now.toLocaleString('en-US', {
 weekday: 'long', year: 'numeric', month: 'long', day: 'numeric',
 hour: '2-digit', minute: '2-digit', second: '2-digit', timeZoneName: 'short'
@@ -603,6 +621,7 @@ var memory = safe(function () { var a = JSON.parse(lsGet('nf_memory', '[]')); re
 var customQuestions = safe(function () { var a = JSON.parse(lsGet('nf_questions', 'null')); return (Array.isArray(a) && a.length) ? a : DEFAULT_QS.slice(); }, DEFAULT_QS.slice());
 var sysPrompt = lsGet('nf_sys', DEFAULT_SYS) || DEFAULT_SYS;
 var smartMode = lsGet('nf_smart', '1') !== '0';
+var selectedProvider = lsGet('nf_provider', 'zai') || 'zai';
 var corsproxyKey = lsGet('nf_corsproxy_key', '') || '';
 
 var isGenerating = false;
@@ -614,7 +633,11 @@ var pendingFile = null;
 var recognition = null;
 var isRecording = false;
 var recShouldKeep = false;
-var currentStudioCode = '<!DOCTYPE html>\n<html>\n<head><meta charset="utf-8"><style>body{margin:0;height:100vh;display:flex;align-items:center;justify-content:center;background:#0f172a;color:#94a3b8;font-family:system-ui,sans-serif;text-align:center;padding:24px}</style></head>\n<body><div><h3 style="color:#f8fafc;margin-bottom:8px">Preview &amp; Code Studio</h3><p>Ask NeuralForge to build an HTML app or tap <strong>Preview</strong> on any code block.</p></div></body>\n</html>';
+var currentStudioCode = `<!DOCTYPE html>
+<html>
+<head><meta charset="utf-8"><style>body{margin:0;height:100vh;display:flex;align-items:center;justify-content:center;background:#0f172a;color:#94a3b8;font-family:system-ui,sans-serif;text-align:center;padding:24px}</style></head>
+<body><div><h3 style="color:#f8fafc;margin-bottom:8px">Preview &amp; Code Studio</h3><p>Ask NeuralForge to build an HTML app or tap <strong>Preview</strong> on any code block.</p></div></body>
+</html>`;
 var currentStudioLang = 'html';
 
 function getMessages() { var c = histories.find(function (h) { return h.id === currentChatId; }); return c ? c.messages : []; }
@@ -759,21 +782,31 @@ applyTheme();
 $('themeBtn').onclick = function () { isDark = !isDark; lsSet('nf_theme', isDark ? 'dark' : 'light'); applyTheme(); };
 $('smartMode').checked = smartMode;
 $('deepThinkToggle').checked = smartMode;
+if ($('providerSelect')) $('providerSelect').value = selectedProvider;
 updateModelTag();
+
+if ($('providerSelect')) {
+$('providerSelect').onchange = function () {
+selectedProvider = $('providerSelect').value || 'zai';
+lsSet('nf_provider', selectedProvider);
+updateModelTag();
+showToast('Provider: ' + (selectedProvider === 'cloudflare' ? 'Cloudflare AI' : 'Z.ai'));
+};
+}
 
 $('smartMode').onchange = function () {
 smartMode = $('smartMode').checked;
 $('deepThinkToggle').checked = smartMode;
 lsSet('nf_smart', smartMode ? '1' : '0');
 updateModelTag();
-showToast(smartMode ? 'Z.ai Deep Thinking ON' : 'Deep Thinking off');
+showToast(smartMode ? 'Deep Thinking ON' : 'Deep Thinking off');
 };
 $('deepThinkToggle').onchange = function () {
 smartMode = $('deepThinkToggle').checked;
 $('smartMode').checked = smartMode;
 lsSet('nf_smart', smartMode ? '1' : '0');
 updateModelTag();
-showToast(smartMode ? 'Z.ai Deep Thinking ON' : 'Deep Thinking off');
+showToast(smartMode ? 'Deep Thinking ON' : 'Deep Thinking off');
 };
 
 $('studioToggleBtn').onclick = toggleStudio;
@@ -942,7 +975,8 @@ window.__nfBooted = true;
 }
 
 function updateModelTag() {
-$('modelTag').textContent = smartMode ? 'Z.ai · Deep Thinking' : 'Z.ai · Chatbox';
+var pName = selectedProvider === 'cloudflare' ? 'Cloudflare AI' : 'Z.ai';
+$('modelTag').textContent = smartMode ? (pName + ' · Deep Thinking') : (pName + ' · Chatbox');
 }
 
 function renderPreview() {
@@ -1104,11 +1138,13 @@ action: 'image',
 mode: 'image',
 prompt: prompt,
 size: '1024x1024',
-quality: 'hd',
-messages: [{ role: 'user', content: prompt }]
+quality: 'hd'
 })
 });
 var raw = await res.text();
+if (!res.ok) {
+throw new Error(extractErrorMessage(raw, res.status));
+}
 var data = safe(function () { return JSON.parse(raw); }, null);
 var imageUrl = '';
 if (data) {
@@ -1130,7 +1166,7 @@ imageUrl = raw.trim();
 }
 
 if (!imageUrl) {
-imageUrl = 'https://image.pollinations.ai/prompt/' + encodeURIComponent(prompt) + '?width=1024&height=1024&model=flux&nologo=true&seed=' + Math.floor(Math.random() * 100000);
+throw new Error('Z.ai returned no image URL in response.');
 }
 
 var img = new Image();
@@ -1147,16 +1183,17 @@ scrollToBottom();
 };
 img.onerror = function () {
 clearInterval(progressInterval);
-bubble.innerHTML = '⚠️ HD Image generation failed. Tap to retry.';
+bubble.innerHTML = '⚠️ Failed to load generated image. <button class="retry"><i class="fa-solid fa-rotate"></i> Retry</button>';
 aiMsgDiv.classList.add('error');
-bubble.onclick = function () { aiMsgDiv.remove(); generateImage(prompt); };
+bubble.querySelector('.retry').onclick = function () { aiMsgDiv.remove(); generateImage(prompt); };
 };
 img.src = imageUrl;
 } catch (err) {
 clearInterval(progressInterval);
-bubble.innerHTML = '⚠️ HD Image generation failed. Tap to retry.';
+var errMsg = (err && err.message) ? err.message : 'HD Image generation failed.';
+bubble.innerHTML = '⚠️ ' + esc(errMsg) + ' <button class="retry"><i class="fa-solid fa-rotate"></i> Retry</button>';
 aiMsgDiv.classList.add('error');
-bubble.onclick = function () { aiMsgDiv.remove(); generateImage(prompt); };
+bubble.querySelector('.retry').onclick = function () { aiMsgDiv.remove(); generateImage(prompt); };
 }
 }
 
@@ -1189,7 +1226,7 @@ var msgs = getMessages(); var area = $('chatArea'); area.innerHTML = '';
 if (msgs.length === 0) { renderWelcomeScreen(); return; }
 msgs.forEach(function (m) {
 if (!m.id) m.id = uid();
-addMessageToUI(m.content, m.role, false, m.image, m.sources, m.id);
+addMessageToUI(m.content, m.role === 'assistant' ? 'ai' : m.role, false, m.image, m.sources, m.id);
 });
 scrollToBottom();
 }
@@ -1235,20 +1272,20 @@ var proxies = [];
 if (corsproxyKey) {
 proxies.push({
 name: 'corsproxy-key',
-url: 'https://corsproxy.io/?' + encodeURIComponent(url),
+url: '[https://corsproxy.io/](https://corsproxy.io/)?' + encodeURIComponent(url),
 headers: { 'x-cors-api-key': corsproxyKey },
 parse: function (t) { return t; }
 });
 }
 proxies.push({
 name: 'allorigins',
-url: 'https://api.allorigins.win/get?url=' + encodeURIComponent(url),
+url: '[https://api.allorigins.win/get?url=](https://api.allorigins.win/get?url=)' + encodeURIComponent(url),
 headers: {},
 parse: function (raw) { try { var j = JSON.parse(raw); return j.contents || ''; } catch (e) { return raw; } }
 });
 proxies.push({
 name: 'codetabs',
-url: 'https://api.codetabs.com/v1/proxy?quest=' + encodeURIComponent(url),
+url: '[https://api.codetabs.com/v1/proxy?quest=](https://api.codetabs.com/v1/proxy?quest=)' + encodeURIComponent(url),
 headers: {},
 parse: function (t) { return t; }
 });
@@ -1284,12 +1321,12 @@ async function searchWikipedia(query) {
 var c = new AbortController();
 var t = setTimeout(function () { c.abort(); }, 4000);
 try {
-var r = await fetch('https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch=' + encodeURIComponent(query) + '&srlimit=3&format=json&origin=*', { signal: c.signal });
+var r = await fetch('[https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch=](https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch=)' + encodeURIComponent(query) + '&srlimit=3&format=json&origin=*', { signal: c.signal });
 clearTimeout(t);
 var j = await r.json();
 if (j.query && j.query.search && j.query.search.length) {
 var sources = j.query.search.map(function (s) {
-return { label: s.title, url: 'https://en.wikipedia.org/wiki/' + encodeURIComponent(s.title.replace(/ /g, '_')) };
+return { label: s.title, url: '[https://en.wikipedia.org/wiki/](https://en.wikipedia.org/wiki/)' + encodeURIComponent(s.title.replace(/ /g, '_')) };
 });
 var text = j.query.search.map(function (s) {
 return '[Wikipedia: ' + s.title + '] ' + s.snippet.replace(/<[^>]*>/g, '');
@@ -1302,11 +1339,11 @@ return { text: '', sources: [], engine: 'Wikipedia' };
 
 async function searchDuckDuckGo(query) {
 var proxies = [
-{ name: 'allorigins', url: function (q) { return 'https://api.allorigins.win/get?url=' + encodeURIComponent('https://html.duckduckgo.com/html/?q=' + encodeURIComponent(q)); }, parse: function (j) { try { return JSON.parse(j).contents; } catch (e) { return j; } } },
-{ name: 'codetabs', url: function (q) { return 'https://api.codetabs.com/v1/proxy?quest=' + encodeURIComponent('https://html.duckduckgo.com/html/?q=' + encodeURIComponent(q)); }, parse: function (t) { return t; } }
+{ name: 'allorigins', url: function (q) { return '[https://api.allorigins.win/get?url=](https://api.allorigins.win/get?url=)' + encodeURIComponent('[https://html.duckduckgo.com/html/?q=](https://html.duckduckgo.com/html/?q=)' + encodeURIComponent(q)); }, parse: function (j) { try { return JSON.parse(j).contents; } catch (e) { return j; } } },
+{ name: 'codetabs', url: function (q) { return '[https://api.codetabs.com/v1/proxy?quest=](https://api.codetabs.com/v1/proxy?quest=)' + encodeURIComponent('[https://html.duckduckgo.com/html/?q=](https://html.duckduckgo.com/html/?q=)' + encodeURIComponent(q)); }, parse: function (t) { return t; } }
 ];
 if (corsproxyKey) {
-proxies.unshift({ name: 'corsproxy', url: function (q) { return 'https://corsproxy.io/?' + encodeURIComponent('https://html.duckduckgo.com/html/?q=' + encodeURIComponent(q)); }, headers: { 'x-cors-api-key': corsproxyKey }, parse: function (t) { return t; } });
+proxies.unshift({ name: 'corsproxy', url: function (q) { return '[https://corsproxy.io/](https://corsproxy.io/)?' + encodeURIComponent('[https://html.duckduckgo.com/html/?q=](https://html.duckduckgo.com/html/?q=)' + encodeURIComponent(q)); }, headers: { 'x-cors-api-key': corsproxyKey }, parse: function (t) { return t; } });
 }
 for (var i = 0; i < proxies.length; i++) {
 var c = new AbortController();
@@ -1329,7 +1366,7 @@ if (rawHref && rawHref.indexOf('uddg=') !== -1) {
 var match = rawHref.match(/[?&]uddg=([^&]+)/);
 if (match) { try { rawHref = decodeURIComponent(match[1]); } catch (e) {} }
 }
-if (!rawHref || rawHref.indexOf('http') !== 0) rawHref = 'https://duckduckgo.com';
+if (!rawHref || rawHref.indexOf('http') !== 0) rawHref = '[https://duckduckgo.com](https://duckduckgo.com)';
 return { label: title, url: rawHref };
 });
 var snippets = Array.from(doc.querySelectorAll('.result__snippet'))
@@ -1383,6 +1420,7 @@ async function runAI(text, image, fileText, sources, urlToFetch) {
 var useWeb = $('webSearchToggle').checked && !image && !urlToFetch;
 var useDeepThink = $('deepThinkToggle').checked;
 var includeTime = needsLiveTime(text);
+var tz = safe(function () { return Intl.DateTimeFormat().resolvedOptions().timeZone; }, 'Asia/Hong_Kong') || 'Asia/Hong_Kong';
 
 var systemMsg = sysPrompt;
 if (includeTime) {
@@ -1395,7 +1433,6 @@ if (memory.length) {
 systemMsg += '\n[USER MEMORY]:\n' + memory.map(function (m) { return '- ' + m; }).join('\n');
 }
 
-var msgs = getMessages();
 var aiMsgId = uid();
 var aiMsgDiv = null;
 var streamBubble = null;
@@ -1414,6 +1451,8 @@ streamBubble = aiMsgDiv.querySelector('.bubble');
 var aiText = '';
 var reasoningText = '';
 var workerSources = [];
+var actualProvider = selectedProvider;
+var wasFallback = false;
 
 try {
 var websiteContent = '';
@@ -1428,14 +1467,14 @@ if (!websiteContent) websiteContent = '[Could not extract content from ' + urlTo
 var clientSearchPromise = useWeb ? searchWebClientFallback(text) : Promise.resolve({ text: '', sources: [], engines: [] });
 if (useWeb && !image && !urlToFetch) showTyping('Searching the web & thinking…');
 else if (image) showTyping('Analyzing image with Vision…');
-else if (useDeepThink) showTyping('Z.ai Deep Thinking…');
+else if (useDeepThink) showTyping('Deep Thinking…');
 
 var clientWeb = await clientSearchPromise;
 var webText = clientWeb.text || '';
 var webSources = clientWeb.sources || [];
 var enginesUsed = clientWeb.engines || [];
 
-var userText = text || '';
+var userText = (text || '').replace(/^\[Image\]\s*/, '');
 if (includeTime) {
 userText += '\n[ON-DEMAND LIVE TIME]: ' + getLiveTimeStamp();
 }
@@ -1449,8 +1488,14 @@ if (useWeb && webText) {
 userText += '\n[WEB SEARCH CONTEXT (' + enginesUsed.join(', ') + ')]:\n' + webText;
 }
 
+var latestMsgs = getMessages();
 var apiMessages = [{ role: 'system', content: systemMsg }];
-var historyMsgs = msgs.slice(-8);
+var historyMsgs = latestMsgs.slice(-8);
+
+if (!historyMsgs.length || historyMsgs[historyMsgs.length - 1].role !== 'user') {
+historyMsgs = historyMsgs.concat([{ role: 'user', content: userText }]);
+}
+
 for (var i = 0; i < historyMsgs.length; i++) {
 var m = historyMsgs[i];
 var isLast = (i === historyMsgs.length - 1);
@@ -1463,7 +1508,7 @@ content: [
 ]
 });
 } else {
-apiMessages.push({ role: m.role, content: isLast ? userText : m.content });
+apiMessages.push({ role: m.role, content: isLast ? userText : String(m.content || '').replace(/^\[Image\]\s*/, '') });
 }
 }
 
@@ -1471,14 +1516,16 @@ activeController = new AbortController();
 var to = setTimeout(function () { if (activeController) activeController.abort(); }, 120000);
 
 var payload = {
+provider: image ? 'zai' : selectedProvider,
 messages: apiMessages,
 stream: true,
+webSearch: useWeb,
 web_search: useWeb,
-search: useWeb,
-thinking: useDeepThink ? { type: 'enabled' } : { type: 'disabled' },
+timezone: tz,
+thinking: useDeepThink ? { type: 'enabled', clear_thinking: false } : { type: 'disabled' },
 deep_thinking: useDeepThink,
+reasoningEffort: useDeepThink ? 'high' : 'low',
 vision: !!image,
-image: image ? image.dataUrl : undefined,
 temperature: useDeepThink ? 0.35 : 0.7
 };
 
@@ -1490,9 +1537,13 @@ body: JSON.stringify(payload)
 });
 clearTimeout(to);
 
+var hdrProvider = res.headers.get('X-Chatbox-Provider');
+if (hdrProvider) actualProvider = hdrProvider;
+if (res.headers.get('X-Chatbox-Fallback') === '1') wasFallback = true;
+
 if (!res.ok) {
 var errBody = await res.text();
-throw new Error('Chatbox Worker error ' + res.status + (errBody ? ': ' + errBody.slice(0, 140) : ''));
+throw new Error(extractErrorMessage(errBody, res.status));
 }
 
 var ctype = (res.headers.get('content-type') || '').toLowerCase();
@@ -1500,6 +1551,9 @@ if (ctype.indexOf('application/json') !== -1 || !res.body || !res.body.getReader
 var rawJson = await res.text();
 var jj = safe(function () { return JSON.parse(rawJson); }, null);
 if (jj) {
+if (jj.error) {
+throw new Error(extractErrorMessage(rawJson, res.status));
+}
 var ch = jj.choices && jj.choices[0];
 if (ch && ch.message) {
 reasoningText = ch.message.reasoning_content || ch.message.reasoning || ch.message.thinking || '';
@@ -1517,6 +1571,7 @@ var reader = res.body.getReader();
 var dec = new TextDecoder();
 var buffer = '';
 var rawStreamFallback = '';
+var streamError = null;
 
 while (true) {
 var r = await reader.read();
@@ -1534,6 +1589,10 @@ var data = line.slice(5).trim();
 if (data === '' || data === '[DONE]') continue;
 safe(function () {
 var jj = JSON.parse(data);
+if (jj.error) {
+streamError = extractErrorMessage(data, 502);
+return;
+}
 var ch = jj.choices && jj.choices[0];
 var deltaContent = '';
 var deltaReason = '';
@@ -1559,6 +1618,7 @@ streamBubble.innerHTML = formatText(liveCombined, true) + '<span style="display:
 scrollToBottom();
 }
 }, null);
+if (streamError) throw new Error(streamError);
 }
 }
 }
@@ -1566,6 +1626,9 @@ scrollToBottom();
 if (!aiText.trim() && !reasoningText.trim() && rawStreamFallback.trim()) {
 var parsedWhole = safe(function () { return JSON.parse(rawStreamFallback); }, null);
 if (parsedWhole) {
+if (parsedWhole.error) {
+throw new Error(extractErrorMessage(rawStreamFallback, 502));
+}
 var ch2 = parsedWhole.choices && parsedWhole.choices[0];
 if (ch2 && ch2.message) {
 reasoningText = ch2.message.reasoning_content || ch2.message.reasoning || ch2.message.thinking || '';
@@ -1608,7 +1671,9 @@ sourceHtml += '<a class="source-link" href="' + esc(s.url) + '" target="_blank" 
 });
 sourceHtml += '</div>';
 }
-var modeBadges = ['Z.ai'];
+var provLabel = actualProvider === 'cloudflare' ? 'Cloudflare AI' : 'Z.ai';
+if (wasFallback) provLabel += ' (Fallback)';
+var modeBadges = [provLabel];
 if (useDeepThink && (reasoningText.trim() || /\[\[THINK\]\]|<think>/i.test(finalCombined))) modeBadges.push('Deep Thinking');
 if (image) modeBadges.push('Vision');
 if (useWeb) modeBadges.push('Web Search');
@@ -1655,13 +1720,9 @@ streamBubble.innerHTML = '⚠️ ' + esc(friendly) + ' <button class="retry"><i 
 aiMsgDiv.classList.add('error');
 streamBubble.querySelector('.retry').addEventListener('click', function () {
 aiMsgDiv.remove();
-var s = getMessages();
-var lastUser = s.slice().reverse().find(function (m) { return m.role === 'user'; });
-if (lastUser) {
 setGeneratingState(true);
 showTyping('Thinking...');
-runAI(lastUser.content, lastUser.image ? { dataUrl: lastUser.image } : null, lastUser.fileText || '', [], detectUrls(lastUser.content)[0] || null);
-}
+runAI(text, image, fileText, sources || [], urlToFetch);
 });
 attachLongPress(aiMsgDiv, '', 'ai');
 }
@@ -1696,7 +1757,7 @@ normalized += '[[/THINK]]';
 var html = normalized
 .replace(/\[\[THINK\]\]([\s\S]*?)\[\[\/THINK\]\]/gi, function (m, p1) {
 var openCls = isStreaming ? ' open' : '';
-var titleTxt = isStreaming ? 'Z.ai Deep Thinking…' : 'Z.ai Deep Thinking';
+var titleTxt = isStreaming ? 'Deep Thinking…' : 'Deep Thinking';
 return '<div class="thinking-box' + openCls + '"><div class="thinking-header"><i class="fa-solid fa-chevron-right"></i> ' + titleTxt + '</div><div class="thinking-content">' + p1.replace(/\n/g, '<br>').trim() + '</div></div>';
 })
 .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
