@@ -1,0 +1,119 @@
+{
+  "title": "NeuralForge Game Library",
+  "author": "Aaronpang496",
+  "description": "Complete single-file HTML games that play right in the Code Library. Open one to play, inspect the code, or remix it into your own copy.",
+  "games": [
+    {
+      "title": "2048",
+      "file": "2048.html",
+      "description": "Slide and merge numbered tiles until one reaches 2048 in this classic number puzzle.",
+      "tags": ["Puzzle", "Numbers", "Classic"],
+      "keywords": ["2048", "tiles", "merge", "puzzle", "numbers"]
+    },
+    {
+      "title": "Nightmare Assault: Arcade Edition",
+      "file": "Neon-dodger.html",
+      "description": "A neon bullet-hell arcade shooter: dodge the storm, blast the swarm and chase the high score.",
+      "tags": ["Shooter", "Arcade", "Bullet hell"],
+      "keywords": ["neon", "shooter", "bullet hell", "dodger", "arcade", "space"]
+    },
+    {
+      "title": "Gravity Runner",
+      "file": "Gravity-runner.html",
+      "description": "Jump, flip and dash through a fast cube-runner full of spikes and gravity tricks.",
+      "tags": ["Runner", "Arcade", "Jumping"],
+      "keywords": ["runner", "geometry", "jump", "dash", "gravity", "cube"]
+    },
+    {
+      "title": "Grapple Escape",
+      "file": "Grapple-escape.html",
+      "description": "Swing and grapple your way up a towering climb — whatever you do, don't look down.",
+      "tags": ["Arcade", "Physics", "Climbing"],
+      "keywords": ["grapple", "swing", "climb", "escape", "tower"]
+    },
+    {
+      "title": "Bus Tycoon: City Routes",
+      "file": "City-bus.html",
+      "description": "Drive a city bus along busy routes, pick up passengers and grow your transport empire in 3D.",
+      "tags": ["Driving", "3D", "Tycoon"],
+      "keywords": ["bus", "city", "driving", "tycoon", "routes", "3d"]
+    },
+    {
+      "title": "Island Flight",
+      "file": "Flight-simulator.html",
+      "description": "Take off, soar and land around a tropical island in a 3D flight simulator.",
+      "tags": ["Flight", "3D", "Simulator"],
+      "keywords": ["flight", "plane", "island", "simulator", "3d", "flying"]
+    },
+    {
+      "title": "Space Explorer",
+      "file": "Space-simulator.html",
+      "description": "Build and launch rockets, explore the solar system and earn gold across the planets.",
+      "tags": ["Space", "Simulator", "Building"],
+      "keywords": ["space", "rocket", "solar system", "planets", "build", "launch"]
+    },
+    {
+      "title": "Velocity Zero",
+      "file": "Velocity-zero.html",
+      "description": "Race neon-lit cars at full speed in a sleek 3D arcade racer.",
+      "tags": ["Racing", "3D", "Arcade"],
+      "keywords": ["racing", "car", "neon", "speed", "3d", "driver"]
+    },
+    {
+      "title": "Ghost Hunt at Ecto Manor 3D",
+      "file": "Ghost-hunt.html",
+      "description": "Explore a dark 3D manor, find clues and hunt ghosts before they find you.",
+      "tags": ["Horror", "3D", "Adventure"],
+      "keywords": ["ghost", "horror", "manor", "haunted", "3d", "hunt"]
+    },
+    {
+      "title": "Midnight Shift: Anomaly Watch",
+      "file": "Midnight-convenience.html",
+      "description": "Work the night shift at a convenience store and spot the strange anomalies before morning.",
+      "tags": ["Horror", "Mystery", "Observation"],
+      "keywords": ["midnight", "convenience store", "anomaly", "night shift", "mystery"]
+    },
+    {
+      "title": "Dash & Dodge",
+      "file": "Zombie-survival.html",
+      "description": "Survive endless waves of zombies: dash, dodge and keep moving as long as you can.",
+      "tags": ["Survival", "Action", "Zombies"],
+      "keywords": ["zombie", "survival", "waves", "dash", "dodge", "action"]
+    },
+    {
+      "title": "Super Squish Cozy Pop Jelly",
+      "file": "pop-jelly.html",
+      "description": "Squish, poke and pop colourful jelly toys in this relaxing 3D fidget game.",
+      "tags": ["Relaxing", "3D", "Casual"],
+      "keywords": ["jelly", "pop", "squish", "fidget", "cozy", "relaxing"]
+    },
+    {
+      "title": "Pixel Chaos: Physics Sandbox",
+      "file": "Pixel-chaos-html",
+      "description": "Drop, smash and play with a retro pixel physics sandbox full of chaos.",
+      "tags": ["Sandbox", "Physics", "Pixel"],
+      "keywords": ["pixel", "chaos", "sandbox", "physics", "retro"]
+    },
+    {
+      "title": "Studio Pro Max",
+      "file": "Sound-lab.html",
+      "description": "Build beats and melodies in a browser music studio with synths, pads and effects.",
+      "tags": ["Music", "Creative", "Synth"],
+      "keywords": ["music", "synth", "sound", "studio", "beat", "lab"]
+    },
+    {
+      "title": "Perfect Shape",
+      "file": "Draw-a-perfect-circle.html",
+      "description": "Draw a perfect circle — and other shapes — freehand and see how close you get.",
+      "tags": ["Drawing", "Skill", "Casual"],
+      "keywords": ["draw", "circle", "shape", "perfect", "freehand", "skill"]
+    },
+    {
+      "title": "Campfire Nights",
+      "file": "firewood-marsh-html",
+      "description": "Gather firewood, tend the marsh campfire and follow a cozy campfire story.",
+      "tags": ["Story", "Cozy", "Adventure"],
+      "keywords": ["campfire", "firewood", "marsh", "story", "cozy", "nights"]
+    }
+  ]
+}
