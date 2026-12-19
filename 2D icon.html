@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>AI Brand Logo Mark</title>
+  <style>
+    /* Reset and full-viewport deep midnight navy radial gradient backdrop */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: radial-gradient(circle at 50% 48%, #0c1124 0%, #070a18 55%, #050712 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      touch-action: none;
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* Fluid 1:1 stage that adapts gracefully across desktop, tablet, and mobile */
+    .stage {
+      position: relative;
+      width: min(68vw, 68vh, 460px);
+      height: min(68vw, 68vh, 460px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      will-change: transform;
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Subtle calm breathing aura behind the vector mark */
+    .aura {
+      position: absolute;
+      inset: -14%;
+      border-radius: 50%;
+      background: radial-gradient(
+        circle at 46% 42%,
+        rgba(44, 232, 255, 0.22) 0%,
+        rgba(138, 75, 255, 0.18) 38%,
+        rgba(240, 66, 200, 0.11) 62%,
+        rgba(5, 7, 18, 0) 78%
+      );
+      filter: blur(26px);
+      animation: breatheAura 7s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    /* Crisp vector SVG mark */
+    svg.logo-mark {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+      filter: drop-shadow(0 24px 44px rgba(2, 4, 14, 0.72));
+    }
+
+    /* Gentle calm breathing glow animation */
+    @keyframes breatheAura {
+      0%, 100% {
+        transform: scale(0.95);
+        opacity: 0.78;
+      }
+      50% {
+        transform: scale(1.06);
+        opacity: 1;
+      }
+    }
+
+    /* Slow, sleek specular shimmer gliding along the upper rim edges */
+    .shimmer-rim {
+      stroke-dasharray: 180 620;
+      stroke-dashoffset: 0;
+      animation: flowShimmer 9s linear infinite;
+    }
+
+    .shimmer-rim-delayed {
+      stroke-dasharray: 140 560;
+      stroke-dashoffset: -280;
+      animation: flowShimmer 11s linear infinite reverse;
+    }
+
+    @keyframes flowShimmer {
+      to {
+        stroke-dashoffset: -800;
+      }
+    }
+
+    /* Subtle floating motion inside the stage */
+    .float-wrapper {
+      width: 100%;
+      height: 100%;
+      animation: gentleFloat 6.5s ease-in-out infinite;
+    }
+
+    @keyframes gentleFloat {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+  </style>
+</head>
+<body>
+  <div class="stage" id="stage">
+    <div class="aura"></div>
+    <div class="float-wrapper">
+      <!--
+        Simplified Sculpted Möbius-Torus Brand Mark
+        Balanced 1:1 viewBox (512x512) with 4 crisp overlapping ribbon folds
+        designed to remain bold and legible even at 32x32 or 64x64 favicon sizes.
+      -->
+      <svg class="logo-mark" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="AI Logo Mark">
+        <defs>
+          <!-- Animated primary pearlescent gradient (upper-back sweep) -->
+          <linearGradient id="gradBackArc" x1="12%" y1="88%" x2="88%" y2="12%">
+            <stop offset="0%" stop-color="#2d6bff">
+              <animate attributeName="stop-color" values="#2d6bff;#8a4bff;#2ce8ff;#2d6bff" dur="12s" repeatCount="indefinite" />
+            </stop>
+            <stop offset="48%" stop-color="#8a4bff">
+              <animate attributeName="stop-color" values="#8a4bff;#f042c8;#2d6bff;#8a4bff" dur="12s" repeatCount="indefinite" />
+            </stop>
+            <stop offset="100%" stop-color="#2ce8ff">
+              <animate attributeName="stop-color" values="#2ce8ff;#2d6bff;#8a4bff;#2ce8ff" dur="12s" repeatCount="indefinite" />
+            </stop>
+          </linearGradient>
+
+          <!-- Bold upper-left to bottom-right sculpted ribbon fold -->
+          <linearGradient id="gradFrontLeft" x1="10%" y1="15%" x2="90%" y2="85%">
+            <stop offset="0%" stop-color="#2ce8ff">
+              <animate attributeName="stop-color" values="#2ce8ff;#2d6bff;#2ce8ff" dur="10s" repeatCount="indefinite" />
+            </stop>
+            <stop offset="35%" stop-color="#2d6bff" />
+            <stop offset="70%" stop-color="#8a4bff">
+              <animate attributeName="stop-color" values="#8a4bff;#f042c8;#8a4bff" dur="10s" repeatCount="indefinite" />
+            </stop>
+            <stop offset="100%" stop-color="#f042c8" />
+          </linearGradient>
+
+          <!-- Sweeping lower-right warm coral/magenta return fold -->
+          <linearGradient id="gradFrontRight" x1="85%" y1="15%" x2="15%" y2="88%">
+            <stop offset="0%" stop-color="#2ce8ff" />
+            <stop offset="36%" stop-color="#8a4bff" />
+            <stop offset="68%" stop-color="#f042c8">
+              <animate attributeName="stop-color" values="#f042c8;#ff8a7a;#f042c8" dur="11s" repeatCount="indefinite" />
+            </stop>
+            <stop offset="100%" stop-color="#ff8a7a">
+              <animate attributeName="stop-color" values="#ff8a7a;#f042c8;#ff8a7a" dur="11s" repeatCount="indefinite" />
+            </stop>
+          </linearGradient>
+
+          <!-- Sleek inner twisted lip catching cyan-to-coral reflections -->
+          <linearGradient id="gradInnerTwist" x1="0%" y1="50%" x2="100%" y2="50%">
+            <stop offset="0%" stop-color="#ff8a7a" />
+            <stop offset="38%" stop-color="#f042c8" />
+            <stop offset="72%" stop-color="#8a4bff" />
+            <stop offset="100%" stop-color="#2ce8ff" />
+          </linearGradient>
+
+          <!-- Deep contact shadow gradient where overlapping folds cross -->
+          <linearGradient id="gradFoldShadow" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#050712" stop-opacity="0.62" />
+            <stop offset="60%" stop-color="#0c1124" stop-opacity="0.22" />
+            <stop offset="100%" stop-color="#0c1124" stop-opacity="0" />
+          </linearGradient>
+
+          <!-- Glossy white-tinted rim highlight for glass-like depth -->
+          <linearGradient id="gradRimHighlight" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#ffffff" stop-opacity="0.92" />
+            <stop offset="50%" stop-color="#b8f4ff" stop-opacity="0.72" />
+            <stop offset="100%" stop-color="#ffd9e8" stop-opacity="0.35" />
+          </linearGradient>
+
+          <!-- Soft inner specular sheen -->
+          <filter id="softGlow" x="-20%" y="-20%" width="140%" height="140%">
+            <feGaussianBlur stdDeviation="2.2" result="blur" />
+            <feMerge>
+              <feMergeNode in="blur" />
+              <feMergeNode in="SourceGraphic" />
+            </feMerge>
+          </filter>
+        </defs>
+
+        <!-- FOLD 1: Back Upper Arch completing the closed twisted loop -->
+        <path
+          d="M 118 258
+             C 116 144, 210 72, 314 90
+             C 402 105, 452 184, 434 274
+             C 424 326, 392 368, 344 392
+             C 374 342, 378 278, 356 226
+             C 332 168, 276 138, 218 158
+             C 164 176, 134 214, 118 258 Z"
+          fill="url(#gradBackArc)"
+        />
+
+        <!-- FOLD 2: Lower-Right Warm Magenta-to-Coral Sculpted Ribbon -->
+        <path
+          d="M 332 102
+             C 418 144, 454 248, 412 338
+             C 374 418, 274 452, 186 418
+             C 140 400, 102 366, 86 324
+             C 122 356, 174 374, 232 364
+             C 298 352, 348 302, 356 234
+             C 362 184, 352 138, 332 102 Z"
+          fill="url(#gradFrontRight)"
+        />
+
+        <!-- Subtle contact shadow separating back arch and front left ribbon -->
+        <path
+          d="M 140 162
+             C 188 122, 260 118, 312 146
+             C 262 144, 214 168, 182 214
+             C 160 246, 152 284, 156 320
+             C 118 274, 110 206, 140 162 Z"
+          fill="url(#gradFoldShadow)"
+        />
+
+        <!-- FOLD 3: Bold Left-to-Bottom Sweeping Primary Glass Fold -->
+        <path
+          d="M 176 92
+             C 104 134, 62 222, 82 308
+             C 100 388, 168 440, 256 436
+             C 302 434, 346 416, 378 386
+             C 324 402, 260 390, 214 350
+             C 158 302, 144 218, 182 152
+             C 202 118, 232 94, 268 82
+             C 234 74, 202 78, 176 92 Z"
+          fill="url(#gradFrontLeft)"
+        />
+
+        <!-- FOLD 4: Central Diagonal Möbius Twist Lip (defines the iconic eye opening) -->
+        <path
+          d="M 268 82
+             C 322 76, 368 106, 374 158
+             C 380 212, 340 274, 272 316
+             C 210 354, 144 366, 98 344
+             C 82 336, 76 320, 82 308
+             C 122 332, 186 318, 246 278
+             C 306 238, 336 184, 326 142
+             C 320 116, 298 94, 268 82 Z"
+          fill="url(#gradInnerTwist)"
+        />
+
+        <!-- Crisp glossy white-tinted rim highlight along upper-left & top fold -->
+        <path
+          d="M 178 96
+             C 118 132, 80 202, 84 282"
+          fill="none"
+          stroke="url(#gradRimHighlight)"
+          stroke-width="3.5"
+          stroke-linecap="round"
+          opacity="0.82"
+        />
+
+        <!-- Crisp glossy rim highlight along the diagonal Möbius lip -->
+        <path
+          d="M 86 312
+             C 126 334, 188 320, 248 280
+             C 306 240, 336 186, 326 144"
+          fill="none"
+          stroke="url(#gradRimHighlight)"
+          stroke-width="3"
+          stroke-linecap="round"
+          opacity="0.9"
+          filter="url(#softGlow)"
+        />
+
+        <!-- Animated slow specular shimmer gliding along the outer curved arc -->
+        <path
+          class="shimmer-rim"
+          d="M 176 92
+             C 256 64, 356 96, 404 176
+             C 448 250, 428 346, 362 396"
+          fill="none"
+          stroke="#ffffff"
+          stroke-width="2.6"
+          stroke-linecap="round"
+          opacity="0.65"
+        />
+
+        <!-- Animated secondary shimmer gliding along the inner twist ridge -->
+        <path
+          class="shimmer-rim-delayed"
+          d="M 88 314
+             C 130 334, 192 318, 250 278
+             C 306 238, 338 184, 326 142"
+          fill="none"
+          stroke="#e6fcff"
+          stroke-width="2.4"
+          stroke-linecap="round"
+          opacity="0.72"
+        />
+      </svg>
+    </div>
+  </div>
+
+  <script>
+    /**
+     * Gentle interactive floating parallax on mouse and touch input.
+     * Keeps the brand mark crisp and anchored while giving subtle living depth.
+     */
+    (function () {
+      'use strict';
+
+      const stage = document.getElementById('stage');
+      let targetX = 0;
+      let targetY = 0;
+      let currentX = 0;
+      let currentY = 0;
+
+      function updateTarget(clientX, clientY) {
+        const w = window.innerWidth || 1;
+        const h = window.innerHeight || 1;
+        // Subtle max offset of +/- 10px
+        targetX = ((clientX / w) - 0.5) * 20;
+        targetY = ((clientY / h) - 0.5) * 20;
+      }
+
+      window.addEventListener('pointermove', (e) => {
+        updateTarget(e.clientX, e.clientY);
+      }, { passive: true });
+
+      window.addEventListener('pointerleave', () => {
+        targetX = 0;
+        targetY = 0;
+      });
+
+      window.addEventListener('touchmove', (e) => {
+        if (e.touches && e.touches.length > 0) {
+          updateTarget(e.touches[0].clientX, e.touches[0].clientY);
+        }
+      }, { passive: true });
+
+      window.addEventListener('touchend', () => {
+        targetX = 0;
+        targetY = 0;
+      });
+
+      function tick() {
+        // Smooth damped interpolation
+        currentX += (targetX - currentX) * 0.08;
+        currentY += (targetY - currentY) * 0.08;
+        stage.style.transform = `translate3d(${currentX.toFixed(2)}px, ${currentY.toFixed(2)}px, 0)`;
+        requestAnimationFrame(tick);
+      }
+
+      requestAnimationFrame(tick);
+    })();
+  </script>
+</body>
+</html>

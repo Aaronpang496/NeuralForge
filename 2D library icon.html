@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Flat 2D Gray Code Library Icon</title>
+  <style>
+    /* Reset and full-viewport dark canvas with zero UI clutter */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background-color: #0A0A0A;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Fluid centered container with generous breathing room */
+    .icon-container {
+      width: min(56vw, 56vh, 320px);
+      height: min(56vw, 56vh, 320px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Pure flat scalable vector icon */
+    svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+  </style>
+</head>
+<body>
+  <div class="icon-container">
+    <!--
+      Ultra-Simplified Flat 2D Gray UI Icon
+      Preserves the interlocking `< / >` silhouette using a single solid gray fill (#A1A1AA)
+      and crisp negative-space cutouts so the mark remains legible at 16px-24px.
+      - Left `<` : Sharp chamfered blade contour.
+      - Center `/` : Angled vault spine bar.
+      - Right `>` : Fluid tapered curve with the signature inner notch.
+    -->
+    <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Code Library Icon">
+      <g fill="#A1A1AA">
+        <!-- 1. Left `<` Bracket — Upper Chamfered Blade -->
+        <path d="M 52 24 L 38 29 L 15 58 L 15 62 L 26 74 L 35 63 L 29 56 L 52 24 Z" />
+
+        <!-- 2. Left `<` Bracket — Lower Interlocking Arm (separated by negative space) -->
+        <path d="M 19 68 L 39 92 L 51 95 L 33 70 L 28 76 L 19 68 Z" />
+
+        <!-- 3. Central `/` Angled Vault Spine Bar (weaves cleanly through negative-space gaps) -->
+        <path d="M 70 18 L 81 22 L 50 102 L 39 98 Z" />
+
+        <!-- 4. Right `>` Bracket — Upper Interlocking Arm (separated by negative space) -->
+        <path d="M 101 52 L 81 28 L 69 25 L 87 50 L 92 44 L 101 52 Z" />
+
+        <!-- 5. Right `>` Bracket — Lower Fluid Tapered Curve with Signature Notch -->
+        <path d="M 68 96 L 82 91 L 105 62 L 105 58 L 94 46 L 85 57 L 91 64 L 82 76 L 78 73 L 74 78 L 78 81 L 68 96 Z" />
+      </g>
+    </svg>
+  </div>
+</body>
+</html>

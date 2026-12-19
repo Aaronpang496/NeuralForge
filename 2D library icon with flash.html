@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Monochrome Silver Code Library Icon</title>
+  <style>
+    /* Pure pitch-black full-viewport canvas with zero UI clutter */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background-color: #000000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      touch-action: none;
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* Perspective container for restrained 3D parallax tilt */
+    .viewport {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      perspective: 1100px;
+    }
+
+    /* Fluid 1:1 stage adapting cleanly across mobile, tablet, and desktop */
+    .stage {
+      position: relative;
+      width: min(68vw, 68vh, 460px);
+      height: min(68vw, 68vh, 460px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transform-style: preserve-3d;
+      will-change: transform;
+    }
+
+    /* Subtle breathing monochrome silver ambient halo behind the mark */
+    .halo {
+      position: absolute;
+      inset: -18%;
+      border-radius: 50%;
+      background: radial-gradient(
+        circle at 50% 50%,
+        rgba(226, 228, 234, 0.11) 0%,
+        rgba(143, 145, 152, 0.05) 36%,
+        rgba(20, 20, 22, 0.02) 60%,
+        rgba(0, 0, 0, 0) 76%
+      );
+      filter: blur(28px);
+      animation: breatheHalo 8s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    @keyframes breatheHalo {
+      0%, 100% {
+        transform: scale(0.95);
+        opacity: 0.72;
+      }
+      50% {
+        transform: scale(1.05);
+        opacity: 1;
+      }
+    }
+
+    /* Crisp scalable vector icon mark */
+    svg.logo-mark {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+      filter: drop-shadow(0 28px 50px rgba(0, 0, 0, 0.96));
+    }
+
+    /* Single high-contrast specular streak of light gliding smoothly along the central & interlocking edge */
+    .light-streak {
+      stroke-dasharray: 120 820;
+      stroke-dashoffset: 940;
+      animation: glideStreak 5.4s cubic-bezier(0.35, 0.05, 0.25, 1) infinite;
+    }
+
+    .light-streak-core {
+      stroke-dasharray: 56 884;
+      stroke-dashoffset: 940;
+      animation: glideStreak 5.4s cubic-bezier(0.35, 0.05, 0.25, 1) infinite;
+    }
+
+    @keyframes glideStreak {
+      0% {
+        stroke-dashoffset: 940;
+        opacity: 0;
+      }
+      12% {
+        opacity: 1;
+      }
+      74% {
+        opacity: 1;
+      }
+      90%, 100% {
+        stroke-dashoffset: 0;
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="viewport">
+    <div class="stage" id="stage">
+      <div class="halo"></div>
+      <!--
+        Sculpted 3D Monochrome Silver Code Library Icon
+        Concept: Interlocking architectural code brackets `<` and `>` woven around
+        a tilted central slash `/` blade, forming a modular stacked vault silhouette
+        with asymmetric chamfered bevels and precision-machined tapered curves.
+      -->
+      <svg class="logo-mark" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Code Library Icon">
+        <defs>
+          <!-- Deep charcoal to brushed gunmetal back vault layer -->
+          <linearGradient id="metalBackDark" x1="15%" y1="88%" x2="85%" y2="12%">
+            <stop offset="0%" stop-color="#111113" />
+            <stop offset="40%" stop-color="#28282d" />
+            <stop offset="72%" stop-color="#5d5f66" />
+            <stop offset="100%" stop-color="#a8aab2" />
+          </linearGradient>
+
+          <!-- Left Bracket `<` outer blade face: high-contrast platinum to gunmetal -->
+          <linearGradient id="metalLeftFace" x1="10%" y1="14%" x2="88%" y2="86%">
+            <stop offset="0%" stop-color="#ffffff" />
+            <stop offset="22%" stop-color="#e2e4ea" />
+            <stop offset="52%" stop-color="#8b8d94" />
+            <stop offset="82%" stop-color="#38383e" />
+            <stop offset="100%" stop-color="#141416" />
+          </linearGradient>
+
+          <!-- Right Bracket `>` outer fluid curve: liquid-silver metallic taper -->
+          <linearGradient id="metalRightFace" x1="88%" y1="16%" x2="12%" y2="86%">
+            <stop offset="0%" stop-color="#e8eaef" />
+            <stop offset="30%" stop-color="#9c9ea6" />
+            <stop offset="62%" stop-color="#3a3a40" />
+            <stop offset="88%" stop-color="#18181b" />
+            <stop offset="100%" stop-color="#4e5057" />
+          </linearGradient>
+
+          <!-- Central Slash `/` primary sculpted platinum bar -->
+          <linearGradient id="metalSlash" x1="80%" y1="8%" x2="20%" y2="92%">
+            <stop offset="0%" stop-color="#ffffff" />
+            <stop offset="26%" stop-color="#d8dae0" />
+            <stop offset="54%" stop-color="#787a82" />
+            <stop offset="82%" stop-color="#242429" />
+            <stop offset="100%" stop-color="#60626a" />
+          </linearGradient>
+
+          <!-- Razor chamfer bevel highlight -->
+          <linearGradient id="bladeBevel" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#ffffff" stop-opacity="0.96" />
+            <stop offset="50%" stop-color="#b8bac2" stop-opacity="0.62" />
+            <stop offset="100%" stop-color="#34343a" stop-opacity="0.25" />
+          </linearGradient>
+
+          <!-- Deep occlusion shadow where interlocking planes cross -->
+          <linearGradient id="crossShadow" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#000000" stop-opacity="0.92" />
+            <stop offset="55%" stop-color="#09090b" stop-opacity="0.52" />
+            <stop offset="100%" stop-color="#141416" stop-opacity="0" />
+          </linearGradient>
+
+          <!-- Crisp white rim edge highlight -->
+          <linearGradient id="crispRim" x1="0%" y1="100%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#ffffff" stop-opacity="0.1" />
+            <stop offset="50%" stop-color="#e2e4ea" stop-opacity="0.72" />
+            <stop offset="100%" stop-color="#ffffff" stop-opacity="0.98" />
+          </linearGradient>
+
+          <!-- Soft specular white glow for the single gliding streak -->
+          <filter id="streakGlow" x="-30%" y="-30%" width="160%" height="160%">
+            <feGaussianBlur stdDeviation="4.0" result="blur" />
+            <feMerge>
+              <feMergeNode in="blur" />
+              <feMergeNode in="SourceGraphic" />
+            </feMerge>
+          </filter>
+        </defs>
+
+        <!-- 1. Back Stacked Vault Plate (gives modular library depth beneath the brackets) -->
+        <path
+          d="M 188 122
+             L 324 122
+             C 342 122, 356 134, 360 152
+             L 332 168
+             L 196 168
+             L 168 152
+             C 172 134, 178 122, 188 122 Z"
+          fill="url(#metalBackDark)"
+          opacity="0.65"
+        />
+
+        <!-- 2. Lower Interlocking Left Bracket `<` (Lower Arm passes behind the central slash) -->
+        <path
+          d="M 88 256
+             L 188 378
+             C 198 390, 214 394, 232 390
+             L 254 384
+             L 162 256
+             L 88 256 Z"
+          fill="url(#metalBackDark)"
+        />
+
+        <!-- 3. Upper Interlocking Right Bracket `>` (Upper Arm passes behind the central slash) -->
+        <path
+          d="M 424 256
+             L 324 134
+             C 314 122, 298 118, 280 122
+             L 258 128
+             L 350 256
+             L 424 256 Z"
+          fill="url(#metalBackDark)"
+        />
+
+        <!-- 4. Central Tilted Slash `/` Vault Bar (Primary sculpted platinum spine) -->
+        <path
+          d="M 296 86
+             L 336 102
+             C 344 105, 346 114, 343 122
+             L 222 418
+             C 218 426, 210 429, 202 426
+             L 168 412
+             C 160 409, 158 400, 161 392
+             L 282 94
+             C 286 86, 290 84, 296 86 Z"
+          fill="url(#metalSlash)"
+        />
+
+        <!-- Occlusion shadow cast across the central slash where front brackets weave over -->
+        <path
+          d="M 250 172 L 298 192 L 284 226 L 236 206 Z"
+          fill="url(#crossShadow)"
+        />
+        <path
+          d="M 228 286 L 276 306 L 262 340 L 214 320 Z"
+          fill="url(#crossShadow)"
+        />
+
+        <!-- 5. Front Upper Left Bracket `<` (Sharp asymmetric chamfered blade cutting across top-left) -->
+        <path
+          d="M 228 112
+             L 184 126
+             C 168 132, 154 142, 144 156
+             L 76 248
+             C 70 256, 70 266, 78 274
+             L 124 320
+             L 148 286
+             L 126 260
+             L 228 112 Z"
+          fill="url(#metalLeftFace)"
+        />
+
+        <!-- Crisp angled chamfer bevel along the left `<` blade edge -->
+        <path
+          d="M 228 112
+             L 184 126
+             C 168 132, 154 142, 144 156
+             L 76 248
+             L 94 252
+             L 158 164
+             C 166 152, 178 144, 192 138
+             L 228 112 Z"
+          fill="url(#bladeBevel)"
+        />
+
+        <!-- 6. Front Lower Right Bracket `>` (Smooth precision-machined tapered curve with notch) -->
+        <path
+          d="M 284 400
+             L 328 386
+             C 344 380, 358 370, 368 356
+             L 436 264
+             C 442 256, 442 246, 434 238
+             L 388 192
+             L 364 226
+             L 386 252
+             L 348 304
+             L 332 292
+             L 318 314
+             L 332 326
+             L 284 400 Z"
+          fill="url(#metalRightFace)"
+        />
+
+        <!-- Ultra-crisp brushed platinum rim highlights -->
+        <path
+          d="M 228 112
+             L 184 126
+             C 168 132, 154 142, 144 156
+             L 76 248"
+          fill="none"
+          stroke="url(#crispRim)"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+
+        <path
+          d="M 296 86
+             L 168 412"
+          fill="none"
+          stroke="#ffffff"
+          stroke-width="1.5"
+          stroke-linecap="round"
+          opacity="0.48"
+        />
+
+        <path
+          d="M 332 326
+             L 318 314
+             L 332 292
+             L 348 304"
+          fill="none"
+          stroke="#e2e4ea"
+          stroke-width="1.4"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          opacity="0.58"
+        />
+
+        <!-- 7. Single Gliding Specular Streak of Light sweeping smoothly along the interlocking edges -->
+        <path
+          class="light-streak"
+          d="M 76 248
+             L 184 126
+             L 228 112
+             L 296 86
+             L 168 412
+             L 222 418
+             L 343 122
+             L 436 264
+             L 328 386"
+          fill="none"
+          stroke="#e2e4ea"
+          stroke-width="4.2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          filter="url(#streakGlow)"
+        />
+        <path
+          class="light-streak-core"
+          d="M 76 248
+             L 184 126
+             L 228 112
+             L 296 86
+             L 168 412
+             L 222 418
+             L 343 122
+             L 436 264
+             L 328 386"
+          fill="none"
+          stroke="#ffffff"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+      </svg>
+    </div>
+  </div>
+
+  <script>
+    /**
+     * Smooth 3D interactive mouse & touch parallax tilt.
+     * Anchors the geometric icon while providing restrained hardware-like depth.
+     */
+    (function () {
+      'use strict';
+
+      const stage = document.getElementById('stage');
+      let targetRx = 0;
+      let targetRy = 0;
+      let currentRx = 0;
+      let currentRy = 0;
+
+      function updateTilt(clientX, clientY) {
+        const w = window.innerWidth || 1;
+        const h = window.innerHeight || 1;
+        const nx = (clientX / w - 0.5) * 2;
+        const ny = (clientY / h - 0.5) * 2;
+        targetRy = nx * 9;
+        targetRx = -ny * 9;
+      }
+
+      window.addEventListener('pointermove', (e) => {
+        updateTilt(e.clientX, e.clientY);
+      }, { passive: true });
+
+      window.addEventListener('pointerleave', () => {
+        targetRx = 0;
+        targetRy = 0;
+      });
+
+      window.addEventListener('touchmove', (e) => {
+        if (e.touches && e.touches.length > 0) {
+          updateTilt(e.touches[0].clientX, e.touches[0].clientY);
+        }
+      }, { passive: true });
+
+      window.addEventListener('touchend', () => {
+        targetRx = 0;
+        targetRy = 0;
+      });
+
+      function animate() {
+        currentRx += (targetRx - currentRx) * 0.08;
+        currentRy += (targetRy - currentRy) * 0.08;
+        stage.style.transform = `rotateX(${currentRx.toFixed(2)}deg) rotateY(${currentRy.toFixed(2)}deg)`;
+        requestAnimationFrame(animate);
+      }
+
+      requestAnimationFrame(animate);
+    })();
+  </script>
+</body>
+</html>
